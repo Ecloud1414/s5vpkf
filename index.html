@@ -6,7 +6,7 @@
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-status-bar-style" content="default">
 <title>Shkencat e Kur'anit</title>
-<script>try{if(localStorage.getItem("tema")!=="light")document.documentElement.classList.add("dark")}catch(e){document.documentElement.classList.add("dark")}</script>
+<script>(function(){var t="dark";try{t=localStorage.getItem("tema")||"dark"}catch(e){}var c=document.documentElement.classList;if(t==="dark"||t==="gri")c.add("dark");if(t==="gri")c.add("gri");if(t==="sepia")c.add("sepia")})()</script>
 <style>
 @import url('https://fonts.googleapis.com/css2?family=Noto+Naskh+Arabic:wght@400;700&family=Source+Serif+4:ital,opsz,wght@0,8..60,400;0,8..60,600;1,8..60,400&display=swap');
 *,*::before,*::after{box-sizing:border-box}
@@ -91,8 +91,11 @@ p{margin:.6rem 0}
 @media(min-width:700px){.toc-sq{font-family:'Source Serif 4',Georgia,serif}}
 .fusnota{border-top:1px solid #bbb;margin-top:2rem;padding-top:.6rem;font-size:.78em;line-height:1.9;color:#333}.fusnota p{margin:.15rem 0}
 
-.tema-sw{display:inline-flex;gap:0;margin-left:4px}.tema-sw .mode-btn{border-radius:0}.tema-sw .mode-btn:first-child{border-radius:0 10px 10px 0}.tema-sw .mode-btn:last-child{border-radius:10px 0 0 10px}
+/* ===== Temat e leximit ===== */
+.tema-sw{display:inline-flex;gap:0;margin-left:4px}.tema-sw .mode-btn{border-radius:0;margin:0}
+.tema-sw .mode-btn:first-child{border-radius:0 10px 10px 0}.tema-sw .mode-btn:last-child{border-radius:10px 0 0 10px}
 @media(max-width:600px){.tema-sw .t{display:none}.mode-btns{overflow-x:auto;max-width:100%;-webkit-overflow-scrolling:touch}.mode-btn{flex-shrink:0}}
+
 html.dark,html.dark body{background:#000;color:#f2f2f2;color-scheme:dark}
 html.dark .top-bar,html.dark .page-nav{background:#0a0a0a;border-color:#2a2a2a}
 html.dark .top-bar .title,html.dark .page-num,html.dark .title-page .author{color:#bbb}
@@ -100,11 +103,12 @@ html.dark .mode-btn{border-color:#444;color:#ddd}
 html.dark .mode-btn.active,html.dark .mode-btn.active:hover{background:#f2f2f2;color:#000;border-color:#f2f2f2}
 html.dark .page-wrap{background:#000;box-shadow:none}
 html.dark .page-text{color:#f2f2f2}
-html.dark  h2,html.dark  h3,html.dark .kuq,html.dark .fusnota .kuq,html.dark .cr,html.dark .nr,html.dark .hm,html.dark .popup .ptxt .cr{color:#ff6b6b}
+html.dark h2,html.dark h3,html.dark .kuq,html.dark .fusnota .kuq,html.dark .cr,html.dark .nr,html.dark .hm,html.dark .popup .ptxt .cr{color:#ff6b6b}
 html.dark .cm,html.dark .popup .ptxt .cm{color:#ff9db0}
-html.dark .cb,html.dark .popup .ptxt .cb{color:#8ab4ff}
-html.dark .cg,html.dark .popup .ptxt .cg,html.dark  p.sep,html.dark  h2.orn::before,html.dark  h2.orn::after{color:#6ee07f}
-html.dark  p.ct,html.dark .cn,html.dark  h2.orn,html.dark .toc-head{color:#8ab4ff}
+html.dark .cb,html.dark .popup .ptxt .cb,html.dark .hadith,html.dark .hadith .w{color:#8ab4ff}
+html.dark .hadith .w{border-bottom-color:rgba(138,180,255,.6)}
+html.dark .cg,html.dark .popup .ptxt .cg,html.dark p.sep,html.dark h2.orn::before,html.dark h2.orn::after{color:#6ee07f}
+html.dark p.ct,html.dark .cn,html.dark h2.orn,html.dark .toc-head{color:#8ab4ff}
 html.dark .koka{color:#aaa;border-color:#666}
 html.dark .tb th{background:#24477f;color:#fff}html.dark .tb td{border-color:#4d6fa8}
 html.dark .box{border-color:#ff6b6b}
@@ -113,7 +117,6 @@ html.dark .page-text sup,html.dark .ms figcaption,html.dark .toc-sq,html.dark .t
 html.dark .ref{color:#e0e060}
 html.dark .an{border-color:#6ee07f;color:#6ee07f}
 html.dark .fusnota{color:#ccc;border-color:#555}
-html.dark .hadith,html.dark .hadith .w{color:#8ab4ff}
 html.dark .popup{background:#141414;border-color:#444;box-shadow:0 8px 30px rgba(0,0,0,.7)}
 html.dark .popup .ptxt{color:#f2f2f2}
 html.dark .popup .lbl{color:#e8c77a}html.dark .popup .lbl.q{color:#6ee07f}html.dark .popup .lbl.h{color:#8ab4ff}
@@ -123,10 +126,43 @@ html.dark .side-arrow{background:#141414;border-color:#444;color:#eee}
 html.dark .page-num input{background:#141414;color:#fff}
 html.dark .toc-row{color:#f2f2f2;border-color:#444}
 html.dark .toc-n,html.dark .toc-main .toc-ar{color:#e8c77a}
-html.dark  #page.spread .page-text+.page-text{border-color:#333}
+html.dark #page.spread .page-text+.page-text{border-color:#333}
 html.dark .s.active,html.dark .word-mode .w.active{background:rgba(232,199,122,.18);box-shadow:0 0 0 1.5px #e8c77a}
 html.dark .ms img{border-color:#444}
-html.dark .quran{color:#ff6b6b}</style>
+
+html.dark.gri,html.dark.gri body{background:#1f2023;color:#e4e4e4}
+html.dark.gri .top-bar,html.dark.gri .page-nav{background:#26272b;border-color:#3a3b40}
+html.dark.gri .page-wrap{background:#2b2c30}
+html.dark.gri .page-text,html.dark.gri .popup .ptxt,html.dark.gri .toc-row{color:#e4e4e4}
+html.dark.gri .popup,html.dark.gri .side-arrow,html.dark.gri .page-num input{background:#34353a;border-color:#4a4b51}
+html.dark.gri .mode-btn.active,html.dark.gri .mode-btn.active:hover{background:#e4e4e4;color:#1f2023;border-color:#e4e4e4}
+
+html.sepia,html.sepia body{background:#e9dfc4;color:#3a2e1f;color-scheme:light}
+html.sepia .top-bar,html.sepia .page-nav{background:#efe4c8;border-color:#d9caa5}
+html.sepia .top-bar .title,html.sepia .page-num,html.sepia .title-page .author{color:#6b5a3e}
+html.sepia .mode-btn{border-color:#d4c39b;color:#5a4a30}
+html.sepia .mode-btn.active,html.sepia .mode-btn.active:hover{background:#3a2e1f;color:#f6efdc;border-color:#3a2e1f}
+html.sepia .page-wrap{background:#f6efdc;box-shadow:0 1px 6px rgba(90,70,30,.12)}
+html.sepia .page-text{color:#3a2e1f}
+html.sepia h2,html.sepia h3,html.sepia .kuq,html.sepia .fusnota .kuq,html.sepia .cr,html.sepia .nr,html.sepia .hm,html.sepia .popup .ptxt .cr{color:#a8261b}
+html.sepia .cm,html.sepia .popup .ptxt .cm{color:#8a1c33}
+html.sepia .cb,html.sepia .popup .ptxt .cb,html.sepia .hadith,html.sepia .hadith .w{color:#1f4e8c}
+html.sepia .cg,html.sepia .popup .ptxt .cg,html.sepia p.sep{color:#2f6f2a}
+html.sepia p.ct,html.sepia .cn,html.sepia h2.orn,html.sepia .toc-head{color:#23466f}
+html.sepia .tb th{background:#23466f;color:#fff}html.sepia .tb td{border-color:#7d8fa8}
+html.sepia .box{border-color:#a8261b}
+html.sepia .port,html.sepia .matn{color:#8a3b0f}
+html.sepia .ref{color:#7a6a00}
+html.sepia .an{border-color:#2f6f2a;color:#2f6f2a}
+html.sepia .fusnota{color:#4a3f30;border-color:#c9b998}
+html.sepia .popup{background:#fbf5e6;border-color:#d9caa5}
+html.sepia .popup .ptxt{color:#3a2e1f}
+html.sepia .popup .x{background:#e6d9b8;color:#5a4a30}
+html.sepia .side-arrow{background:#fbf5e6;border-color:#d9caa5;color:#3a2e1f}
+html.sepia .page-num input{background:#fbf5e6;color:#3a2e1f}
+html.sepia .toc-row{color:#3a2e1f;border-color:#d9caa5}
+html.dark .quran{color:#ff6b6b}html.sepia .quran{color:#a8261b}
+</style>
 </head>
 <body>
 <div class="app">
@@ -139,7 +175,7 @@ html.dark .quran{color:#ff6b6b}</style>
 <button class="mode-btn spread-btn" id="spreadBtn">2 faqe</button>
 <button class="mode-btn" id="fontMinus">A&#8722;</button>
 <button class="mode-btn" id="fontPlus">A+</button>
-<span class="tema-sw"><button class="mode-btn" id="temaDark">☾<span class="t"> Dark</span></button><button class="mode-btn" id="temaLight">☀<span class="t"> Light</span></button></span>
+<span class="tema-sw" id="temaSw4"><button class="mode-btn" data-tema="dark" title="Dark">☾<span class="t"> Dark</span></button><button class="mode-btn" data-tema="gri" title="Gri">◑<span class="t"> Gri</span></button><button class="mode-btn" data-tema="sepia" title="Sepia">◐<span class="t"> Sepia</span></button><button class="mode-btn" data-tema="light" title="Light">☀<span class="t"> Light</span></button></span>
 </div>
 </div>
 <div class="page-wrap" id="page">
@@ -1406,6 +1442,6 @@ if(tb){tb.addEventListener('click',function(){goToPage(97)});}
 
 render();
 </script>
-<script>(function(){var d=document.documentElement,k=document.getElementById('temaDark'),l=document.getElementById('temaLight');function u(){var x=d.classList.contains('dark');k.classList.toggle('active',x);l.classList.toggle('active',!x)}function s(x){d.classList.toggle('dark',x);try{localStorage.setItem('tema',x?'dark':'light')}catch(e){}u()}u();k.addEventListener('click',function(){s(true)});l.addEventListener('click',function(){s(false)})})();</script>
+<script>(function(){var c=document.documentElement.classList,bs=document.querySelectorAll("#temaSw4 [data-tema]");function cur(){return c.contains("gri")?"gri":c.contains("dark")?"dark":c.contains("sepia")?"sepia":"light"}function u(){var t=cur();for(var i=0;i<bs.length;i++)bs[i].classList.toggle("active",bs[i].getAttribute("data-tema")===t)}function s(t){c.remove("dark","gri","sepia");if(t==="dark"||t==="gri")c.add("dark");if(t==="gri")c.add("gri");if(t==="sepia")c.add("sepia");try{localStorage.setItem("tema",t)}catch(e){}u()}for(var i=0;i<bs.length;i++)bs[i].addEventListener("click",function(){s(this.getAttribute("data-tema"))});u()})();</script>
 </body>
 </html>
