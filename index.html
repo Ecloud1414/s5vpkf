@@ -6,6 +6,7 @@
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-status-bar-style" content="default">
 <title>Shkencat e Kur'anit</title>
+<script>try{if(localStorage.getItem("tema")!=="light")document.documentElement.classList.add("dark")}catch(e){document.documentElement.classList.add("dark")}</script>
 <style>
 @import url('https://fonts.googleapis.com/css2?family=Noto+Naskh+Arabic:wght@400;700&family=Source+Serif+4:ital,opsz,wght@0,8..60,400;0,8..60,600;1,8..60,400&display=swap');
 *,*::before,*::after{box-sizing:border-box}
@@ -89,7 +90,43 @@ p{margin:.6rem 0}
 @media(hover:hover){.toc-row:hover{background:rgba(184,146,62,.13)}}
 @media(min-width:700px){.toc-sq{font-family:'Source Serif 4',Georgia,serif}}
 .fusnota{border-top:1px solid #bbb;margin-top:2rem;padding-top:.6rem;font-size:.78em;line-height:1.9;color:#333}.fusnota p{margin:.15rem 0}
-</style>
+
+.tema-sw{display:inline-flex;gap:0;margin-left:4px}.tema-sw .mode-btn{border-radius:0}.tema-sw .mode-btn:first-child{border-radius:0 10px 10px 0}.tema-sw .mode-btn:last-child{border-radius:10px 0 0 10px}
+@media(max-width:600px){.tema-sw .t{display:none}.mode-btns{overflow-x:auto;max-width:100%;-webkit-overflow-scrolling:touch}.mode-btn{flex-shrink:0}}
+html.dark,html.dark body{background:#000;color:#f2f2f2;color-scheme:dark}
+html.dark .top-bar,html.dark .page-nav{background:#0a0a0a;border-color:#2a2a2a}
+html.dark .top-bar .title,html.dark .page-num,html.dark .title-page .author{color:#bbb}
+html.dark .mode-btn{border-color:#444;color:#ddd}
+html.dark .mode-btn.active,html.dark .mode-btn.active:hover{background:#f2f2f2;color:#000;border-color:#f2f2f2}
+html.dark .page-wrap{background:#000;box-shadow:none}
+html.dark .page-text{color:#f2f2f2}
+html.dark  h2,html.dark  h3,html.dark .kuq,html.dark .fusnota .kuq,html.dark .cr,html.dark .nr,html.dark .hm,html.dark .popup .ptxt .cr{color:#ff6b6b}
+html.dark .cm,html.dark .popup .ptxt .cm{color:#ff9db0}
+html.dark .cb,html.dark .popup .ptxt .cb{color:#8ab4ff}
+html.dark .cg,html.dark .popup .ptxt .cg,html.dark  p.sep,html.dark  h2.orn::before,html.dark  h2.orn::after{color:#6ee07f}
+html.dark  p.ct,html.dark .cn,html.dark  h2.orn,html.dark .toc-head{color:#8ab4ff}
+html.dark .koka{color:#aaa;border-color:#666}
+html.dark .tb th{background:#24477f;color:#fff}html.dark .tb td{border-color:#4d6fa8}
+html.dark .box{border-color:#ff6b6b}
+html.dark .port,html.dark .matn{color:#ffab70}
+html.dark .page-text sup,html.dark .ms figcaption,html.dark .toc-sq,html.dark .toc-foot{color:#aaa}
+html.dark .ref{color:#e0e060}
+html.dark .an{border-color:#6ee07f;color:#6ee07f}
+html.dark .fusnota{color:#ccc;border-color:#555}
+html.dark .hadith,html.dark .hadith .w{color:#8ab4ff}
+html.dark .popup{background:#141414;border-color:#444;box-shadow:0 8px 30px rgba(0,0,0,.7)}
+html.dark .popup .ptxt{color:#f2f2f2}
+html.dark .popup .lbl{color:#e8c77a}html.dark .popup .lbl.q{color:#6ee07f}html.dark .popup .lbl.h{color:#8ab4ff}
+html.dark .popup .shp{color:#f0d48a;border-color:#6b5a2e}
+html.dark .popup .x{background:#333;color:#ddd}
+html.dark .side-arrow{background:#141414;border-color:#444;color:#eee}
+html.dark .page-num input{background:#141414;color:#fff}
+html.dark .toc-row{color:#f2f2f2;border-color:#444}
+html.dark .toc-n,html.dark .toc-main .toc-ar{color:#e8c77a}
+html.dark  #page.spread .page-text+.page-text{border-color:#333}
+html.dark .s.active,html.dark .word-mode .w.active{background:rgba(232,199,122,.18);box-shadow:0 0 0 1.5px #e8c77a}
+html.dark .ms img{border-color:#444}
+html.dark .quran{color:#ff6b6b}</style>
 </head>
 <body>
 <div class="app">
@@ -102,6 +139,7 @@ p{margin:.6rem 0}
 <button class="mode-btn spread-btn" id="spreadBtn">2 faqe</button>
 <button class="mode-btn" id="fontMinus">A&#8722;</button>
 <button class="mode-btn" id="fontPlus">A+</button>
+<span class="tema-sw"><button class="mode-btn" id="temaDark">☾<span class="t"> Dark</span></button><button class="mode-btn" id="temaLight">☀<span class="t"> Light</span></button></span>
 </div>
 </div>
 <div class="page-wrap" id="page">
@@ -1368,5 +1406,6 @@ if(tb){tb.addEventListener('click',function(){goToPage(97)});}
 
 render();
 </script>
+<script>(function(){var d=document.documentElement,k=document.getElementById('temaDark'),l=document.getElementById('temaLight');function u(){var x=d.classList.contains('dark');k.classList.toggle('active',x);l.classList.toggle('active',!x)}function s(x){d.classList.toggle('dark',x);try{localStorage.setItem('tema',x?'dark':'light')}catch(e){}u()}u();k.addEventListener('click',function(){s(true)});l.addEventListener('click',function(){s(false)})})();</script>
 </body>
 </html>
